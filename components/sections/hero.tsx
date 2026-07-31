@@ -35,34 +35,23 @@ export function Hero() {
       ref={ref}
       className="relative flex min-h-screen flex-col overflow-hidden bg-[#0B1E3D] pt-16 lg:pt-28"
     >
-      {/* Mobile: dedicated photo showcase, starts below the fixed header — no overlap possible */}
-      <div className="relative h-[42vh] min-h-[320px] w-full overflow-hidden lg:hidden">
-        <Image
-          src="/images/bruna/BRUNA_HD4K.png"
-          alt="Bruna Prates, Terapeuta Ocupacional"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_20%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E3D] via-transparent to-[#0B1E3D]/25" />
-      </div>
-
-      {/* Ambient backdrop: same photo, blurred + darkened, fills the whole section */}
+      {/* Ambient backdrop: same photo, blurred + darkened, fills the whole section (desktop only) */}
       <div className="absolute inset-0 hidden lg:block" aria-hidden>
         <Image
           src="/images/bruna/BRUNA_HD4K.png"
           alt=""
           fill
+          priority
           sizes="100vw"
           className="scale-110 object-cover object-[35%_center] blur-2xl"
         />
         <div className="absolute inset-0 bg-[#0B1E3D]/75" />
       </div>
-      {/* Sharp focal photo, confined to the right side, fading into the blurred backdrop (desktop only) */}
+
+      {/* Sharp focal photo: right side on desktop, absolute-positioned only on desktop */}
       <motion.div
         style={{ y: imageY, scale: imageScale }}
-        className="absolute inset-y-0 right-0 hidden w-full lg:block lg:w-[58%]"
+        className="absolute inset-y-0 right-0 hidden lg:block lg:w-[58%]"
         aria-hidden
       >
         <Image
@@ -71,33 +60,18 @@ export function Hero() {
           fill
           priority
           sizes="62vw"
-          className="object-cover object-[center_top]"
-          style={{
-            maskImage:
-              "linear-gradient(to right, transparent 0%, black 26%)",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, black 26%)",
-          }}
+          className="object-cover object-[center_top] [mask-image:linear-gradient(to_right,transparent_0%,black_26%)]"
         />
       </motion.div>
 
-      {/* Legibility gradient — concentrated behind the text, photo stays sharp on the right */}
+      {/* Legibility gradient — concentrated behind the text, photo stays sharp on the right (desktop) */}
       <div className="absolute inset-0 hidden lg:block" aria-hidden>
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0B1E3D]/50 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1E3D]/60 to-transparent" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-[1640px] flex-1 grid-cols-1 items-center gap-16 px-6 sm:px-10 lg:px-12 xl:px-16">
+      <div className="relative mx-auto grid w-full max-w-[1640px] flex-1 grid-cols-1 items-start gap-6 px-6 pt-6 sm:px-10 lg:items-center lg:gap-16 lg:px-12 lg:pt-0 xl:px-16">
         {/* Text column */}
-        <div className="flex max-w-3xl flex-col gap-7 py-10 lg:py-0">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="w-fit rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm"
-          >
-            Terapia Ocupacional
-          </motion.span>
-
+        <div className="flex max-w-3xl flex-col gap-5 lg:gap-7 lg:py-10">
           <motion.h1
             initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -141,7 +115,7 @@ export function Hero() {
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 400, damping: 22 }}
               onClick={() => window.open(whatsappLink, "_blank")}
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-7 font-display text-[16px] font-medium text-[#153A73] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)]"
+              className="hidden h-14 items-center justify-center gap-2 rounded-full bg-white px-7 font-display text-[16px] font-medium text-[#153A73] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)] lg:inline-flex"
             >
               Agendar avaliação
               <ArrowRight size={17} />
@@ -150,14 +124,15 @@ export function Hero() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               href="#sobre"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 font-display text-[16px] font-medium text-white backdrop-blur-sm transition-colors duration-300 hover:border-white/50 hover:bg-white/15"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-5 font-display text-[13.5px] font-medium text-white backdrop-blur-sm transition-colors duration-300 hover:border-white/50 hover:bg-white/15 lg:h-14 lg:gap-2 lg:px-7 lg:text-[16px]"
             >
-              <PlayCircle size={17} strokeWidth={1.75} />
+              <PlayCircle size={15} strokeWidth={1.75} className="lg:hidden" />
+              <PlayCircle size={17} strokeWidth={1.75} className="hidden lg:block" />
               Conhecer o trabalho
             </motion.a>
           </motion.div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+          <div className="mt-4 hidden grid-cols-2 gap-3 lg:grid lg:flex-wrap">
             {trustItems.map((item, i) => (
               <motion.div
                 key={item.strong}
@@ -187,6 +162,17 @@ export function Hero() {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        {/* Mobile: photo, flows naturally after the text block — never overlaps it */}
+        <div className="relative -mx-6 mt-2 h-[48vh] min-h-[340px] w-[calc(100%+3rem)] overflow-hidden sm:-mx-10 sm:w-[calc(100%+5rem)] lg:hidden">
+          <Image
+            src="/images/bruna/BRUNA_HD4K.png"
+            alt="Bruna Prates, Terapeuta Ocupacional"
+            fill
+            sizes="100vw"
+            className="object-cover object-[50%_15%] [mask-image:linear-gradient(to_bottom,transparent_0%,black_38%)]"
+          />
         </div>
       </div>
     </section>
