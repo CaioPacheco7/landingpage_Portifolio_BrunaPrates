@@ -13,6 +13,18 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState("#inicio");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const handleMobileNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    window.setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      window.history.pushState(null, "", href);
+    }, 350);
+  };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -153,7 +165,7 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleMobileNavClick(e, link.href)}
                   className="rounded-2xl px-4 py-3 text-[15px] font-medium text-navy-dark/80 transition-colors hover:bg-beige hover:text-navy-dark"
                 >
                   {link.label}

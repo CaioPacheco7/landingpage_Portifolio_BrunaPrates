@@ -376,7 +376,7 @@ export function WhatIsTo() {
               <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]" aria-hidden>
                 <circle cx="20" cy="20" r="40" fill="none" stroke="white" strokeWidth="1" />
                 <circle cx="96%" cy="88%" r="30" fill="none" stroke="white" strokeWidth="1" />
-                <path d="M6 96% Q 40 80% 20 60%" fill="none" stroke="white" strokeWidth="1" />
+                <path d="M6 340 Q 40 280 20 210" fill="none" stroke="white" strokeWidth="1" />
               </svg>
 
               <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10">
