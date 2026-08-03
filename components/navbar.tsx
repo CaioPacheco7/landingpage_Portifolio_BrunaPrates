@@ -121,7 +121,7 @@ export function Navbar() {
               className="px-6 py-3 text-[15px]"
               onClick={() => window.open(whatsappLink, "_blank")}
             >
-              Agendar avaliação
+              Falar com a Bruna
             </Button>
           </div>
 
@@ -131,7 +131,7 @@ export function Navbar() {
               className="px-4 py-2.5 text-[13px]"
               onClick={() => window.open(whatsappLink, "_blank")}
             >
-              Agendar avaliação
+              Falar com a Bruna
             </Button>
 
             <button

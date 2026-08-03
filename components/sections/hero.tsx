@@ -117,7 +117,7 @@ export function Hero() {
               onClick={() => window.open(whatsappLink, "_blank")}
               className="hidden h-14 items-center justify-center gap-2 rounded-full bg-white px-7 font-display text-[16px] font-medium text-[#153A73] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)] lg:inline-flex"
             >
-              Agendar avaliação
+              Falar com a Bruna
               <ArrowRight size={17} />
             </motion.button>
             <motion.a

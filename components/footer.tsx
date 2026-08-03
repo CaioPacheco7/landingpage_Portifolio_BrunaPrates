@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, Leaf, Mail } from "lucide-react";
+import { ArrowRight, Leaf, Mail } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { navLinks, siteConfig, whatsappLink } from "@/lib/site-config";
@@ -176,14 +176,14 @@ export function Footer() {
               className="flex items-center gap-3 rounded-[20px] border border-[#8FB6F5]/25 bg-[#8FB6F5]/10 p-4 transition-colors hover:bg-[#8FB6F5]/15"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8FB6F5]/20 text-[#8FB6F5]">
-                <Calendar size={18} />
+                <WhatsAppGlyph size={18} />
               </span>
               <span className="flex flex-1 flex-col gap-1">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8FB6F5]">
                   Atendimento personalizado
                 </span>
                 <span className="text-[14.5px] font-semibold text-white">
-                  Agende uma avaliação
+                  Falar com a Bruna
                 </span>
               </span>
               <ArrowRight size={16} className="shrink-0 text-white" />

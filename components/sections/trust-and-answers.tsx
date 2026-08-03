@@ -129,7 +129,7 @@ export function TrustAndAnswers() {
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-lg text-[18px] leading-relaxed text-white/75"
             >
-              Agende sua avaliação e descubra como a Terapia Ocupacional pode
+              Fale com a Bruna e descubra como a Terapia Ocupacional pode
               transformar sua rotina.
             </motion.p>
           </div>
@@ -146,7 +146,7 @@ export function TrustAndAnswers() {
               onClick={() => window.open(whatsappLink, "_blank")}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-9 py-5 text-[18px] font-semibold text-navy-dark shadow-[0_20px_50px_-12px_rgba(0,0,0,0.35)] transition-shadow hover:shadow-[0_24px_60px_-10px_rgba(255,255,255,0.35)]"
             >
-              Agendar avaliação
+              Falar com a Bruna
               <ArrowRight size={20} />
             </motion.button>
           </motion.div>

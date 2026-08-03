@@ -4,7 +4,7 @@ export const siteConfig = {
   crto: "CRTO 00000",
   whatsappNumber: "557791507102",
   whatsappMessage:
-    "Olá, Bruna! Vi seu site e gostaria de agendar uma avaliação de Terapia Ocupacional.",
+    "Olá, Bruna! Vi seu site e gostaria de saber mais sobre seu trabalho.",
   email: "contato@drabrunaprates.com.br",
   instagram: "@futurato_brunaprates",
   address: {
