@@ -96,7 +96,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-[500px] text-[18px] leading-relaxed text-white/80"
+            className="max-w-[500px] text-[14.5px] leading-relaxed text-white/80 lg:text-[18px]"
           >
             Atendimento infantil, adolescente, adulto e idoso, com foco no
             desenvolvimento funcional, autonomia e qualidade de vida através

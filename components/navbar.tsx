@@ -125,27 +125,17 @@ export function Navbar() {
             </Button>
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
-            <Button
-              variant={scrolled ? "primary" : "light"}
-              className="px-4 py-2.5 text-[13px]"
-              onClick={() => window.open(whatsappLink, "_blank")}
-            >
-              Falar com a Bruna
-            </Button>
-
-            <button
-              className={cn(
-                "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-500",
-                scrolled ? "text-navy-dark" : "text-white"
-              )}
-              onClick={() => setMobileOpen((o) => !o)}
-              aria-label="Abrir menu"
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
+          <button
+            className={cn(
+              "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-500 lg:hidden",
+              scrolled ? "text-navy-dark" : "text-white"
+            )}
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-label="Abrir menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </motion.div>
       </div>
 
@@ -169,6 +159,13 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
+              <Button
+                variant="primary"
+                className="mt-2 w-full py-3 text-[15px]"
+                onClick={() => window.open(whatsappLink, "_blank")}
+              >
+                Falar com a Bruna
+              </Button>
             </nav>
           </motion.div>
         )}
